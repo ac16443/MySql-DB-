@@ -1,6 +1,7 @@
 # MySql-DB-
 Basics of MySql Database with node js server
 ## download MAMP set up steps
+ https://www.mamp.info/en/windows/
 1.download free version for window 5.0.7 (do not choose PRO)
 2.doublethink the downloaded file popup window will open
 3.click Next
@@ -12,4 +13,4 @@ Basics of MySql Database with node js server
 
 # How to use your desktop MAMPit
 1.click on your desktop MAMP
-2.start up server by clicking the green btn
+2.start up server by clicking the green  "MAMP configuration steps added in the readme f
