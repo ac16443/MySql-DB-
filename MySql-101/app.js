@@ -116,7 +116,6 @@ let studentsData =  `INSERT INTO  students (
      student_group, 
      student_course
 ) VALUES (?, ?, ?, ?, ?, ?)` // ? used to prevent your code from sql injection:
-  /*  let studentsData = `INSERT INTO students(student_first_name, student_last_name, student_email, student_batch, student_group, student_course) VALUES ("Amele", "A", "am@)eg.com, "Aug", "G-3", "mySQL"), ("Fuad", "B", "fB@)eg.com, "Aug", "G-3", "mySQL"), ("Fre", "A", "FE@)eg.com, "Aug", "G-3", "mySQL"), ("Bazin", "B", "Bz@)eg.com, "Aug", "G-3", "mySQL"), ("Haile", "A", "ha@)eg.com, "Aug", "G-3", "mySQL"), ("Gech", "B", "ge@)eg.com, "Aug", "G-3", "mySQL"), ("Jafar", "A", "am@)eg.com, "Aug", "G-3", "mySQL")`; */
 
  const [data] = await db.query(studentsData, [firstName, lastName, email, batch, group, course]);
 console.log("Data: ", data);
@@ -126,6 +125,24 @@ console.log(err);
 //res.status(500).send(err.msg)
 }
 });
+
+
+/** SELECT Data from Students Table */
+app.get('/allStudents', async(req, res)=>{
+try{
+let studentsData = `SELECT * FROM students`;
+const [data] = await db.query(studentsData);
+let list = data.map((item)=>{return item.student_first_name})
+console.log("All Students", data);
+res.status(200).json(`List of students: ${list}`)
+}catch(err){
+console.log(err);
+res.status(500).send(err.message)
+}
+})
+
+
+
 
 async function connectionFlow() {
   let connect;

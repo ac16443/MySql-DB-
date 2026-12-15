@@ -1,0 +1,23 @@
+$kind: http-request
+name: INSERTDATA:POST
+description: ""
+url: http://localhost:5000/addStudents
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"firstName\":\"Jafar\",\r
+
+    \     \"lastName\":\"AB\",\r
+
+    \     \"email\":\"ji@em.com\",\r
+
+    \      \"batch\":\"Aug\",\r
+
+    \      \"group\":\"G-3\",\r
+
+    \       \"course\":\"MySql\"\r
+
+    }"
+order: 3000
