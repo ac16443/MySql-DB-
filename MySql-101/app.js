@@ -183,6 +183,19 @@ res.status(200).send(` Your data is updated` )
 console.log(err);
 res.status(500).send(err.message)
 }
+});
+
+/**DELETE Student */
+app.delete('/student/:student_id', async(req, res)=>{
+  try{
+ const {student_id} = req.params;
+let deleteStudent = `DELETE FROM students WHERE student_id`;
+let [result] = await db.query(deleteStudent, [student_id]);
+res.status(200).send('Student is deleted')
+}catch(err){
+console.log(err);
+res.status(500).send(err.message)
+}
 })
 
 async function connectionFlow() {

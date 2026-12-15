@@ -1,0 +1,10 @@
+$kind: http-request
+name: DELETEDATA:DELETE
+description: ""
+url: http://localhost:5000/student/:student_id
+method: DELETE
+pathVariables:
+  - key: student_id
+    value: "12"
+    description: ""
+order: 7000
