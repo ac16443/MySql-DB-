@@ -131,10 +131,14 @@ console.log(err);
 app.get('/allStudents', async(req, res)=>{
 try{
 let studentsData = `SELECT * FROM students`;
-const [data] = await db.query(studentsData);
+let getByIdAZ = `SELECT * FROM students ORDER BY student_id ASC`;
+let getByIdZA = `SELECT * FROM students ORDER BY student_id DESC`;
+const [data] = await db.query(getByIdAZ);
 let list = data.map((item)=>{return item.student_first_name})
+let listAZ = data.map((item)=>{return item.student_id})
+ let listZA = data.map((item)=>{return item.student_id})
 console.log("All Students", data);
-res.status(200).json(`List of students: ${list}`)
+res.status(200).json(`List of students: ${listAZ}`)
 }catch(err){
 console.log(err);
 res.status(500).send(err.message)
