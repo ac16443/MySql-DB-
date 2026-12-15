@@ -1,13 +1,25 @@
-const mysql = require("mysql2");
+const mysql = require("mysql2/promise");
 const express = require("express");
-require('dotenv').config();
+require("dotenv").config();
 
 let app = express();
 app.use(express.json());
+app.use(express.urlencoded({extended:true})) //parse the url data into json form /human readable object
+
+const db = mysql.createPool({
+  host: process.env.DB_HOST,
+  port: process.env.DB_PORT,
+  user: process.env.DB_USER,
+  password: process.env.DB_PASSWORD,
+  database: process.env.DB_NAME,
+  connectionLimit: 10,
+  waitForConnections: true,
+  queueLimit: 0,
+});
 
 /** CREATE && INSERT Data */
-app.get("/addUsers", (req, res) => {
-  let serverMsg = "User Table is Created";
+app.get("/addUsers", async (req, res) => {
+  let serverMsg = "User Table IF NOT EXISTS is Created";
   let users = `CREATE TABLE users (
   user_id  INT AUTO_INCREMENT PRIMARY KEY ,
   username VARCHAR(50)  NOT NULL,
@@ -22,8 +34,15 @@ app.get("/addUsers", (req, res) => {
   ('Gech', 'gech@example.com', 'Dallas'),
   ('Haile', 'hail@example.com', 'Dallas');
 `;
-
-  db.query(users, (err, data) => {
+  try {
+    await db.query(users);
+    let [data] = await db.query(addUserData);
+    res.status(200).send(`${data.affectedRows}`);
+  } catch (err) {
+    console.log(err);
+    res.status(500).send(err.message);
+  }
+  /* db.query(users, (err, data) => {
     if (err) {
       console.log(err);
       return res.status(500).send(err.message);
@@ -36,25 +55,94 @@ app.get("/addUsers", (req, res) => {
       }
       res.send(`User table is ready. Row inserted: ${data.affectedRows}`);
     });
-  });
+  }); */
 });
 
 /**SELECT Data  retrieve data*/
-app.get("/allUsers", (req, res) => {
+app.get("/allUsers", async (req, res) => {
   let allUsersList = `SELECT * FROM users`;
-  db.query(allUsersList, (err, data) => {
+  try {
+    const [data] = await db.query(allUsersList);
+    res.status(200).send(`User information: ${data.affectedRows}`);
+  } catch (err) {
+    console.log(err);
+    res.status(500).send(err.message);
+  }
+
+  /* db.query(allUsersList, (err, data) => {
     if (err) {
       console.log(err);
       return res.status(500).send(err.message);
     }
     res.status(200).json(data);
-  });
+  });*/
 });
 
 /**UPDATE Data  make changes */
 
+/***********************Student detail DEMO**************************/
+/**CREATE TABLE */
+app.get("/students", async (req, res) => {
+  try {
+    let studentsSchema = `CREATE TABLE IF NOT EXISTS students(
+    student_id int auto_increment,
+    student_first_name varchar(255) null,
+    student_last_name varchar(225) null,
+    student_email varchar(255) not null,
+    student_batch varchar(225) not null,
+     student_group varchar(225) not null,
+    student_course varchar(225) not null,
+  PRIMARY KEY(student_id)
+    
+)`;
+    let [result] = await db.query(studentsSchema);
+    console.log(`Result:${result.affectedRows}`);
+    res.status(201).send("Table is created");
+  } catch (err) {
+    console.log("Table is already exist or not created!", err.message);
+  }
+});
 
+/**INSERT  Data  in to students table*/
+app.post("/addStudents", async (req, res) => {
+  try {
+const {firstName, lastName, email, batch, group, course} = req.body
+ console.log("From Client side", req.body);
+let studentsData =  `INSERT INTO  students (
+    student_first_name,
+    student_last_name,
+    student_email,
+     student_batch,
+     student_group, 
+     student_course
+) VALUES (?, ?, ?, ?, ?, ?)` // ? used to prevent your code from sql injection:
+  /*  let studentsData = `INSERT INTO students(student_first_name, student_last_name, student_email, student_batch, student_group, student_course) VALUES ("Amele", "A", "am@)eg.com, "Aug", "G-3", "mySQL"), ("Fuad", "B", "fB@)eg.com, "Aug", "G-3", "mySQL"), ("Fre", "A", "FE@)eg.com, "Aug", "G-3", "mySQL"), ("Bazin", "B", "Bz@)eg.com, "Aug", "G-3", "mySQL"), ("Haile", "A", "ha@)eg.com, "Aug", "G-3", "mySQL"), ("Gech", "B", "ge@)eg.com, "Aug", "G-3", "mySQL"), ("Jafar", "A", "am@)eg.com, "Aug", "G-3", "mySQL")`; */
 
+ const [data] = await db.query(studentsData, [firstName, lastName, email, batch, group, course]);
+console.log("Data: ", data);
+ res.status(201).send(`student data added for ${data.affectedRows}Rows`)
+  } catch (err) {
+console.log(err);
+//res.status(500).send(err.msg)
+}
+});
+
+async function connectionFlow() {
+  let connect;
+  try {
+    connect = await db.getConnection();
+
+    console.log(`DB is connected`);
+    app.listen(process.env.SERVER_PORT, () => {
+      console.log(`Server is running on:${process.env.SERVER_PORT}`);
+    });
+  } catch (err) {
+    console.log(`DB is down!`, err);
+  } finally {
+    if (connect) connect.release();
+  }
+}
+connectionFlow();
 
 //Secure way of connection. protect credentials(environment variables) in .dotenv file
 /*
@@ -80,32 +168,3 @@ app.listen(port, () => {
   console.log(`Server is running on port:${port}`);
 });
 */
-
-
-const db = mysql.createPool({ 
-host: process.env.DB_HOST,
-port: process.env.DB_PORT,
-user: process.env.DB_USER,
-password:process.env.DB_PASSWORD,
-database:process.env.DB_NAME ,
-connectionLimit:10,
-waitForConnections:true,
-queueLimit:0
-});
-
-async function connectionFlow(){
-let connect;
-try{
-   connect = await db.getConnection();
-  
- console.log(`DB is connected`);
-app.listen(process.env.SERVER_PORT, ()=>{
-console.log(`Server is running on:${process.env.SERVER_PORT}`);
-})
-}catch(err){
-console.log(`DB is down!`, err);
-}finally{
-if(connect) connect.release();
-}
-}
-connectionFlow();
