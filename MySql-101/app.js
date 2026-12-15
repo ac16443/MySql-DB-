@@ -165,7 +165,25 @@ console.log(err);
 res.status(500).send(err.message)
 }
 })
+/** PUT  */
+app.put('/student/:student_id', async(req, res)=>{
+try{
+ let {student_id} = req.params;
+let  {firstName, lastName, email, batch, group, course} = req.body
+let updatedData = `UPDATE students SET student_first_name = ?, student_last_name = ?, student_email = ?, student_batch = ?, student_group = ?, student_course = ? WHERE student_id = ?`;
 
+const [result] = await db.query(updatedData, [firstName, lastName, email, batch, group, course, student_id]);
+console.log("Updated Data: ", updatedData);
+if(result.affectedRows === 0){
+res.status(404).send( `Student data not found`);
+}
+res.status(200).send(` Your data is updated` )
+
+}catch(err){
+console.log(err);
+res.status(500).send(err.message)
+}
+})
 
 async function connectionFlow() {
   let connect;

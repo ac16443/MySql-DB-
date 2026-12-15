@@ -1,0 +1,27 @@
+$kind: http-request
+name: UPDATEDATA:PUT
+description: ""
+url: http://localhost:5000/student/:student_id
+method: PUT
+pathVariables:
+  - key: student_id
+    value: "10"
+    description: ""
+body:
+  type: json
+  content: "{\r
+
+    \    \"student_first_name\": \"Lawgawu\",\r
+
+    \    \"student_last_name\": \"AB\",\r
+
+    \    \"student_email\": \"la@em.com\",\r
+
+    \    \"student_batch\": \"Aug\",\r
+
+    \    \"student_group\": \"G-3\",\r
+
+    \    \"student_course\": \"MySql\" \r
+
+    }"
+order: 6000

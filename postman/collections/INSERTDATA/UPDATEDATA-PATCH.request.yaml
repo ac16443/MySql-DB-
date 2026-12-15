@@ -1,0 +1,17 @@
+$kind: http-request
+name: UPDATEDATA:PATCH
+description: ""
+url: http://localhost:5000/student/:student_id
+method: PATCH
+pathVariables:
+  - key: student_id
+    value: "2"
+    description: ""
+body:
+  type: json
+  content: "{\r
+
+    \     \"student_first_name\":\"Fuad\"\r
+
+    }"
+order: 5000
