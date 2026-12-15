@@ -133,12 +133,12 @@ try{
 let studentsData = `SELECT * FROM students`;
 let getByIdAZ = `SELECT * FROM students ORDER BY student_id ASC`;
 let getByIdZA = `SELECT * FROM students ORDER BY student_id DESC`;
-const [data] = await db.query(getByIdAZ);
+const [data] = await db.query(studentsData);
 let list = data.map((item)=>{return item.student_first_name})
 let listAZ = data.map((item)=>{return item.student_id})
  let listZA = data.map((item)=>{return item.student_id})
 console.log("All Students", data);
-res.status(200).json(`List of students: ${listAZ}`)
+res.status(200).json(`List of students: ${list}`)
 }catch(err){
 console.log(err);
 res.status(500).send(err.message)
@@ -146,6 +146,25 @@ res.status(500).send(err.message)
 })
 
 
+/**UPDATE PATCH DATA  */
+app.patch('/student/:student_id', async(req, res)=>{
+try{
+ let {student_id} = req.params;
+let {student_first_name} = req.body;
+let updateData = `UPDATE students SET student_first_name = ? WHERE student_id = ?`;
+
+const [updatedData] = await db.query(updateData, [student_first_name, student_id]);
+console.log("Updated Data: ", updatedData);
+if(updatedData.affectedRows === 0){
+res.status(404).send( `Student data not found`);
+}{
+res.status(200).send(` Your data is updated` )
+}
+}catch(err){
+console.log(err);
+res.status(500).send(err.message)
+}
+})
 
 
 async function connectionFlow() {
