@@ -1,5 +1,4 @@
 $kind: http-request
-name: INSERTDATA:POST
 description: ""
 url: http://localhost:5000/addStudents
 method: POST
@@ -7,17 +6,17 @@ body:
   type: json
   content: "{\r
 
-    \    \"firstName\":\"Jafar\",\r
+    \    \"firstName\":\"Amele\",\r
 
     \     \"lastName\":\"AB\",\r
 
-    \     \"email\":\"ji@em.com\",\r
+    \     \"email\":\"ag@em.com\",\r
 
     \      \"batch\":\"Aug\",\r
 
     \      \"group\":\"G-3\",\r
 
-    \       \"course\":\"MySql\"\r
+    \       \"course\":\"JS\"\r
 
     }"
-order: 3000
+order: 8000

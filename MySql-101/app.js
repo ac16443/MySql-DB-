@@ -239,3 +239,422 @@ app.listen(port, () => {
   console.log(`Server is running on port:${port}`);
 });
 */
+
+/**
+
+All Students [
+  {
+    student_id: 10,
+    student_first_name: 'Jafar',
+    student_last_name: 'AB',
+    student_email: 'ji@em.com',
+    student_batch: 'Aug',
+    student_group: 'G-3',
+    student_course: 'MySql'
+  },
+  {
+    student_id: 9,
+    student_first_name: 'Jafar',
+    student_last_name: 'AB',
+    student_email: 'ji@em.com',
+    student_batch: 'Aug',
+    student_group: 'G-3',
+    student_course: 'MySql'
+  },
+  {
+    student_id: 8,
+    student_first_name: 'Hiwot',
+    student_last_name: 'AB',
+    student_email: 'hi@em.com',
+    student_batch: 'Aug',
+    student_group: 'G-3',
+    student_course: 'MySql'
+  },
+  {
+    student_id: 7,
+    student_first_name: 'Gech',
+    student_last_name: 'AB',
+    student_email: 'ga@em.com',
+    student_batch: 'Aug',
+    student_group: 'G-3',
+    student_course: 'MySql'
+  },
+  {
+    student_id: 6,
+    student_first_name: 'Haile',
+    student_last_name: 'AB',
+    student_email: 'ha@em.com',
+    student_batch: 'Aug',
+    student_group: 'G-3',
+    student_course: 'MySql'
+  },
+  {
+    student_id: 5,
+    student_first_name: 'Bazin',
+    student_last_name: 'AB',
+    student_email: 'ba@em.com',
+    student_batch: 'Aug',
+    student_group: 'G-3',
+    student_course: 'MySql'
+  },
+  {
+    student_id: 4,
+    student_first_name: 'Fre',
+    student_last_name: 'AB',
+    student_email: 'fr@em.com',
+    student_batch: 'Aug',
+    student_group: 'G-3',
+    student_course: 'MySql'
+  },
+  {
+    student_id: 3,
+    student_first_name: 'Endenia',
+    student_last_name: 'AB',
+    student_email: 'ea@em.com',
+    student_batch: 'Aug',
+    student_group: 'G-3',
+    student_course: 'MySql'
+  },
+  {
+    student_id: 2,
+    student_first_name: 'AmFuadele',
+    student_last_name: 'AB',
+    student_email: 'fa@em.com',
+    student_batch: 'Aug',
+    student_group: 'G-3',
+    student_course: 'MySql'
+  },
+  {
+    student_id: 1,
+    student_first_name: 'Amele',
+    student_last_name: 'AB',
+    student_email: 'am@em.com',
+    student_batch: 'Aug',
+    student_group: 'G-3',
+    student_course: 'MySql'
+  }
+]
+
+
+
+amele@Amele MINGW64 /d/EVANGADI/Phase-3/week-16/MySql-DB-/MySql-101 (main)
+$ npm start
+
+> mysql-101@1.0.0 start
+> node app.js
+
+◇ injected env (6) from .env
+DB is connected
+Server is running on:5000
+All Students [
+  {
+    student_id: 1,
+    student_first_name: 'Amele',
+    student_last_name: 'AB',
+    student_email: 'am@em.com',
+    student_batch: 'Aug',
+    student_group: 'G-3',
+    student_course: 'MySql'
+  },
+  {
+    student_id: 2,
+    student_first_name: 'AmFuadele',
+    student_last_name: 'AB',
+    student_email: 'fa@em.com',
+    student_batch: 'Aug',
+    student_group: 'G-3',
+    student_course: 'MySql'
+  },
+  {
+    student_id: 3,
+    student_first_name: 'Endenia',
+    student_last_name: 'AB',
+    student_email: 'ea@em.com',
+    student_batch: 'Aug',
+    student_group: 'G-3',
+    student_course: 'MySql'
+  },
+  {
+    student_id: 4,
+    student_first_name: 'Fre',
+    student_last_name: 'AB',
+    student_email: 'fr@em.com',
+    student_batch: 'Aug',
+    student_group: 'G-3',
+    student_course: 'MySql'
+  },
+  {
+    student_id: 5,
+    student_first_name: 'Bazin',
+    student_last_name: 'AB',
+    student_email: 'ba@em.com',
+    student_batch: 'Aug',
+    student_group: 'G-3',
+    student_course: 'MySql'
+  },
+  {
+    student_id: 6,
+    student_first_name: 'Haile',
+    student_last_name: 'AB',
+    student_email: 'ha@em.com',
+    student_batch: 'Aug',
+    student_group: 'G-3',
+    student_course: 'MySql'
+  },
+  {
+    student_id: 7,
+    student_first_name: 'Gech',
+    student_last_name: 'AB',
+    student_email: 'ga@em.com',
+    student_batch: 'Aug',
+    student_group: 'G-3',
+    student_course: 'MySql'
+  },
+  {
+    student_id: 8,
+    student_first_name: 'Hiwot',
+    student_last_name: 'AB',
+    student_email: 'hi@em.com',
+    student_batch: 'Aug',
+    student_group: 'G-3',
+    student_course: 'MySql'
+  },
+  {
+    student_id: 9,
+    student_first_name: 'Jafar',
+    student_last_name: 'AB',
+    student_email: 'ji@em.com',
+    student_batch: 'Aug',
+    student_group: 'G-3',
+    student_course: 'MySql'
+  },
+  {
+    student_id: 10,
+    student_first_name: 'Jafar',
+    student_last_name: 'AB',
+    student_email: 'ji@em.com',
+    student_batch: 'Aug',
+    student_group: 'G-3',
+    student_course: 'MySql'
+  }
+]
+
+
+amele@Amele MINGW64 /d/EVANGADI/Phase-3/week-16/MySql-DB-/MySql-101 (main)
+$ npm start
+
+> mysql-101@1.0.0 start
+> node app.js
+
+◇ injected env (6) from .env
+DB is connected
+Server is running on:5000
+All Students [
+  {
+    student_id: 1,
+    student_first_name: 'Amele',
+    student_last_name: 'AB',
+    student_email: 'am@em.com',
+    student_batch: 'Aug',
+    student_group: 'G-3',
+    student_course: 'MySql'
+  },
+  {
+    student_id: 2,
+    student_first_name: 'AmFuadele',
+    student_last_name: 'AB',
+    student_email: 'fa@em.com',
+    student_batch: 'Aug',
+    student_group: 'G-3',
+    student_course: 'MySql'
+  },
+  {
+    student_id: 3,
+    student_first_name: 'Endenia',
+    student_last_name: 'AB',
+    student_email: 'ea@em.com',
+    student_batch: 'Aug',
+    student_group: 'G-3',
+    student_course: 'MySql'
+  },
+  {
+    student_id: 4,
+    student_first_name: 'Fre',
+    student_last_name: 'AB',
+    student_email: 'fr@em.com',
+    student_batch: 'Aug',
+    student_group: 'G-3',
+    student_course: 'MySql'
+  },
+  {
+    student_id: 5,
+    student_first_name: 'Bazin',
+    student_last_name: 'AB',
+    student_email: 'ba@em.com',
+    student_batch: 'Aug',
+    student_group: 'G-3',
+    student_course: 'MySql'
+  },
+  {
+    student_id: 6,
+    student_first_name: 'Haile',
+    student_last_name: 'AB',
+    student_email: 'ha@em.com',
+    student_batch: 'Aug',
+    student_group: 'G-3',
+    student_course: 'MySql'
+  },
+  {
+    student_id: 7,
+    student_first_name: 'Gech',
+    student_last_name: 'AB',
+    student_email: 'ga@em.com',
+    student_batch: 'Aug',
+    student_group: 'G-3',
+    student_course: 'MySql'
+  },
+  {
+    student_id: 8,
+    student_first_name: 'Hiwot',
+    student_last_name: 'AB',
+    student_email: 'hi@em.com',
+    student_batch: 'Aug',
+    student_group: 'G-3',
+    student_course: 'MySql'
+  },
+  {
+    student_id: 9,
+    student_first_name: 'Jafar',
+    student_last_name: 'AB',
+    student_email: 'ji@em.com',
+    student_batch: 'Aug',
+    student_group: 'G-3',
+    student_course: 'MySql'
+  },
+  {
+    student_id: 10,
+    student_first_name: 'Jafar',
+    student_last_name: 'AB',
+    student_email: 'ji@em.com',
+    student_batch: 'Aug',
+    student_group: 'G-3',
+    student_course: 'MySql'
+  }
+]
+
+
+
+amele@Amele MINGW64 /d/EVANGADI/Phase-3/week-16/MySql-DB-/MySql-101 (main)
+$ npm start
+
+> mysql-101@1.0.0 start
+> node app.js
+
+◇ injected env (6) from .env
+DB is connected
+Server is running on:5000
+
+
+
+amele@Amele MINGW64 /d/EVANGADI/Phase-3/week-16/MySql-DB-/MySql-101 (main)
+$ npm start
+
+> mysql-101@1.0.0 start
+> node app.js
+
+◇ injected env (6) from .env
+DB is connected
+Server is running on:5000
+All Students [
+  {
+    student_id: 1,
+    student_first_name: 'Amele',
+    student_last_name: 'AB',
+    student_email: 'am@em.com',
+    student_batch: 'Aug',
+    student_group: 'G-3',
+    student_course: 'MySql'
+  },
+  {
+    student_id: 2,
+    student_first_name: 'AmFuadele',
+    student_last_name: 'AB',
+    student_email: 'fa@em.com',
+    student_batch: 'Aug',
+    student_group: 'G-3',
+    student_course: 'MySql'
+  },
+  {
+    student_id: 3,
+    student_first_name: 'Endenia',
+    student_last_name: 'AB',
+    student_email: 'ea@em.com',
+    student_batch: 'Aug',
+    student_group: 'G-3',
+    student_course: 'MySql'
+  },
+  {
+    student_id: 4,
+    student_first_name: 'Fre',
+    student_last_name: 'AB',
+    student_email: 'fr@em.com',
+    student_batch: 'Aug',
+    student_group: 'G-3',
+    student_course: 'MySql'
+  },
+  {
+    student_id: 5,
+    student_first_name: 'Bazin',
+    student_last_name: 'AB',
+    student_email: 'ba@em.com',
+    student_batch: 'Aug',
+    student_group: 'G-3',
+    student_course: 'MySql'
+  },
+  {
+    student_id: 6,
+    student_first_name: 'Haile',
+    student_last_name: 'AB',
+    student_email: 'ha@em.com',
+    student_batch: 'Aug',
+    student_group: 'G-3',
+    student_course: 'MySql'
+  },
+  {
+    student_id: 7,
+    student_first_name: 'Gech',
+    student_last_name: 'AB',
+    student_email: 'ga@em.com',
+    student_batch: 'Aug',
+    student_group: 'G-3',
+    student_course: 'MySql'
+  },
+  {
+    student_id: 8,
+    student_first_name: 'Hiwot',
+    student_last_name: 'AB',
+    student_email: 'hi@em.com',
+    student_batch: 'Aug',
+    student_group: 'G-3',
+    student_course: 'MySql'
+  },
+  {
+    student_id: 9,
+    student_first_name: 'Jafar',
+    student_last_name: 'AB',
+    student_email: 'ji@em.com',
+    student_batch: 'Aug',
+    student_group: 'G-3',
+    student_course: 'MySql'
+  },
+  {
+    student_id: 10,
+    student_first_name: 'Lawagaw',
+    student_last_name: 'AB',
+    student_email: 'ji@em.com',
+    student_batch: 'Aug',
+    student_group: 'G-3',
+    student_course: 'MySql'
+  }
+]
+ */
