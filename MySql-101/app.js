@@ -53,23 +53,11 @@ app.get("/allUsers", (req, res) => {
 
 /**UPDATE Data  make changes */
 
-//listen
-let port = 5000;
-app.listen(port, () => {
-  console.log(`Server is running on port:${port}`);
-});
 
-//connect
-/*let db = mysql.createConnection({
-  host: "127.0.0.1",
-  port: "3306",
-  user: "root",
-  password: "root",
-  database: "amelesdb",
-}); */
+
 
 //Secure way of connection. protect credentials(environment variables) in .dotenv file
-
+/*
 let db = mysql.createConnection({
 host: process.env.DB_HOST,
 port: process.env.DB_PORT,
@@ -85,3 +73,39 @@ db.connect((err) => {
     console.log("Connected!");
   }
 });
+
+//listen
+let port = 5000;
+app.listen(port, () => {
+  console.log(`Server is running on port:${port}`);
+});
+*/
+
+
+const db = mysql.createPool({ 
+host: process.env.DB_HOST,
+port: process.env.DB_PORT,
+user: process.env.DB_USER,
+password:process.env.DB_PASSWORD,
+database:process.env.DB_NAME ,
+connectionLimit:10,
+waitForConnections:true,
+queueLimit:0
+});
+
+async function connectionFlow(){
+let connect;
+try{
+   connect = await db.getConnection();
+  
+ console.log(`DB is connected`);
+app.listen(process.env.SERVER_PORT, ()=>{
+console.log(`Server is running on:${process.env.SERVER_PORT}`);
+})
+}catch(err){
+console.log(`DB is down!`, err);
+}finally{
+if(connect) connect.release();
+}
+}
+connectionFlow();
