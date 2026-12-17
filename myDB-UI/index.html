@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NodeJS-MySQL-Basics</title>
+</head>
+
+<body>
+    <header class="container">
+        <h1>
+            Add Product Details and send it to MySql Database through nodejs API
+        </h1>
+        <form id="products_id" action="http://localhost:3000/addProducts" method="Post">
+            <label for="product-name">Product Name</label>
+            <input type="text" id="product" name="productName" required />
+            <label for="product-url">Product URL</label>
+            <input type="text" id="product-url" name="productUrl" required />
+            <label for="product-brief-description">Product Brief Description</label>
+            <input type="text" id="product-brief-description" name="productBriefDescription" required />
+            <label for="product-description">Product Description</label>
+            <input type="text" id="product-description" name="productDescription" required />
+            <label for="product-img">Product Image</label>
+            <input type="text" id="product-img" name="productImg" required />
+            <label for="starting-price">Starting Price</label>
+            <input type="text" id="starting-price" name="startingPrice" required />
+            <label for="price-range">Price Range</label>
+            <input type="text" id="price-range" name="priceRange" required />
+            <button type="submit">Submit Product Details</button>
+        </form>
+    </header>
+</body>
+
+</html>

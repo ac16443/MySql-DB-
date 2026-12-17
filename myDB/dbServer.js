@@ -1,11 +1,14 @@
 const express = require("express");
 const mySql = require("mysql2/promise");
 require("dotenv").config();
+const cors = require("cors");
 
 let app = express();
+app.use(cors());
 app.use(express.json());
-app.use(express.urlencoded({extended:true})) //parse the url data into json form /human readable object
-
+app.use(express.urlencoded({ extended: true }));
+//parse the url data into json form /human readable object
+//productName=iPhone+16&productUrl=iphone-16&des......
 
 const db = mySql.createPool({
   host: process.env.DB_HOST,
@@ -24,19 +27,19 @@ app.get("/install", async (req, res) => {
   product_name VARCHAR(255) NOT NULL,
   PRIMARY KEY (product_id)
 )`;
-
+    let productsDescription = `CREATE TABLE IF NOT EXISTS productsDescription (
+  description_id INT AUTO_INCREMENT PRIMARY KEY,
+  product_id INT NOT NULL,
+  product_brief_description TEXT NOT NULL,
+  product_description TEXT NOT NULL,
+  product_img  VARCHAR(225) NOT NULL,
+  FOREIGN KEY (product_id) REFERENCES products(product_id)
+)`;
     let productsPrice = `CREATE TABLE IF NOT EXISTS productPrice (
   price_id INT AUTO_INCREMENT PRIMARY KEY,
   product_id INT NOT NULL,
   starting_price INT NOT NULL,
   price_range VARCHAR(255) NOT NULL,
-  FOREIGN KEY (product_id) REFERENCES products(product_id)
-)`;
-
-    let productsDescription = `CREATE TABLE IF NOT EXISTS productsDescription (
-  description_id INT AUTO_INCREMENT PRIMARY KEY,
-  product_id INT NOT NULL,
-  description TEXT NOT NULL,
   FOREIGN KEY (product_id) REFERENCES products(product_id)
 )`;
 
@@ -66,28 +69,134 @@ app.get("/install", async (req, res) => {
     res.status(500).send(err.message);
   }
 });
+/**
+     Key        Value(req.body)
+product_url <==> productUrl
+product_name <==> productName
+product_brief_description <==> productBriefDescription
+product_description <==> productDescription
+Product_img <==> productImg
+starting_price <==> startingPrice
+Price_range <==> priceRange
+ */
 
 /**INSERT */
 app.post("/addProducts", async (req, res) => {
+  let connection;
   try {
-    const { productUrl, productName } = req.body;
+    const {
+      productUrl,
+      productName,
+      productBriefDescription,
+      productDescription,
+      productImg,
+      startingPrice,
+      priceRange,
+    } = req.body;
+    console.log(req.body);
+
+    connection = await db.getConnection();
+    await connection.beginTransaction();
+
+    //Products Table
     let productData = `INSERT INTO products(
 product_url,
 product_name
 )VALUES(?, ?)`;
-    let [data] = await db.query(productData, [productUrl, productName]);
-    console.log("Product Data: ", data);
-    res.status(201).send(`Product Data inserted at row :${data.insertId}`);
+    let [productDetail] = await connection.query(productData, [
+      productUrl,
+      productName,
+    ]);
+    //console.log("Product Data: ", data);
+    console.table(productDetail);
+    const productId = productDetail.insertId;
+    console.log("Product Id", productId);
+
+    //Description table
+    const descriptionDetail = `
+      INSERT INTO productsDescription (
+        product_id,
+        product_brief_description,
+        product_description ,
+         product_img 
+      )
+      VALUES (?, ?, ?, ?)
+    `;
+
+    let [dDetail] = await connection.query(descriptionDetail, [
+      productId,
+      productBriefDescription,
+      productDescription,
+      productImg,
+    ]);
+    console.table(dDetail);
+
+    //Price Table
+    const priceDetail = `
+      INSERT INTO productPrice (
+        product_id,
+        starting_price,
+        price_range
+      )
+      VALUES (?, ?, ?)
+    `;
+    //connection.execute();is better
+    let [pDetail] = await connection.query(priceDetail, [
+      productId,
+      startingPrice,
+      priceRange,
+    ]);
+    console.table(dDetail);
+
+    // await connection.commit(); => //Use commit to save the query /change
+    res
+      .status(201)
+      .json({
+        message: `Data inserted in Products, Product description and price :${productDetail.insertId}`,
+      });
   } catch (error) {
+    if (connection) {
+      await connection.rollback(); //=> if something fail the process (insert data will over
+    }
     console.log("Data is not inserted");
-    res.status(500).send(error.message);
+    res.status(500).json({ message: error.message });
+  } finally {
+    if (connection) {
+      connection.release();
+    }
   }
 });
 
 /**SELECT Data */
-app.get('/getProducts', async(req, res)=>{
-
-})
+app.get("/getProducts", async (req, res) => {
+  try {
+    let allProduct = `SELECT * FROM products`;
+    let allPrice = `SELECT * FROM productPrice`;
+    let allDescription = `SELECT * FROM productsDescription`;
+    // let pName = `SELECT * FROM products WHERE product_name = "Google phone"`;
+    let [data] = await db.query(allProduct);
+    let [dataPrice] = await db.query(allPrice);
+    let [dataDescription] = await db.query(allDescription);
+    //let [data] = await db.query(pName);
+    console.table(data);
+    console.table(dataPrice);
+    console.table(dataDescription);
+    
+    res
+      .status(200)
+      .json({message: "Data successfully retrieved!"});
+  } catch (err) {
+    console.log("error ...");
+    res.status(500).send(err.message);
+  }
+  // let result = db.query((err, result) => {
+  //   if (err) {
+  //     console.log("Error is to retrieve");
+  //     res.status(500).send(err.message);
+  //   }
+  //   res.status(200).send("Successful");
+  //});
+});
 
 async function connectionFlow() {
   let dbConnect;
@@ -96,7 +205,7 @@ async function connectionFlow() {
     console.log("MyDB is Connected");
     let port = process.env.SERVER_PORT || 3000;
     app.listen(port, () => {
-      console.log(`Port is running: ${process.env.SERVER_PORT}`);
+      console.log(`Port is running: ${port}`);
     });
   } catch (err) {
     console.log(err);
