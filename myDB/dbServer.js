@@ -4,16 +4,17 @@ require("dotenv").config();
 const cors = require("cors");
 
 let app = express();
-app.use(cors());
+//app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+
 //parse the url data into json form /human readable object
 //productName=iPhone+16&productUrl=iphone-16&des......
 
 const db = mySql.createPool({
   host: process.env.DB_HOST,
   port: process.env.DB_PORT,
-  user: process.env.DB_USER || "myDBUser",
+  user: process.env.DB_USER,
   password: process.env.DB_PASSWORD,
   database: process.env.DB_NAME,
   connectionLimit: 10,
@@ -27,11 +28,11 @@ app.get("/install", async (req, res) => {
   product_name VARCHAR(255) NOT NULL,
   PRIMARY KEY (product_id)
 )`;
+// product_description TEXT NOT NULL,
     let productsDescription = `CREATE TABLE IF NOT EXISTS productsDescription (
   description_id INT AUTO_INCREMENT PRIMARY KEY,
   product_id INT NOT NULL,
   product_brief_description TEXT NOT NULL,
-  product_description TEXT NOT NULL,
   product_img  VARCHAR(225) NOT NULL,
   FOREIGN KEY (product_id) REFERENCES products(product_id)
 )`;
@@ -80,7 +81,12 @@ starting_price <==> startingPrice
 Price_range <==> priceRange
  */
 
-/**INSERT */
+
+
+/**INSERT DML=> data manipulation Language ADD Edit remove update
+TCL=> Transaction controlLanguage commit, execute....
+DCL Data controlling language Grant Revoke
+DQL data query Language Select*/
 app.post("/addProducts", async (req, res) => {
   let connection;
   try {
@@ -88,12 +94,23 @@ app.post("/addProducts", async (req, res) => {
       productUrl,
       productName,
       productBriefDescription,
-      productDescription,
       productImg,
       startingPrice,
       priceRange,
     } = req.body;
     console.log(req.body);
+    if (
+      !productUrl ||
+      !productName ||
+      !productBriefDescription ||
+      !productImg ||
+      !startingPrice ||
+      !priceRange
+    ) {
+      return res
+        .status(400)
+        .json({ message: "Please enter all products data:Bad Request", });
+    }
 
     connection = await db.getConnection();
     await connection.beginTransaction();
@@ -103,7 +120,7 @@ app.post("/addProducts", async (req, res) => {
 product_url,
 product_name
 )VALUES(?, ?)`;
-    let [productDetail] = await connection.query(productData, [
+    let [productDetail] = await connection.execute(productData, [
       productUrl,
       productName,
     ]);
@@ -117,16 +134,14 @@ product_name
       INSERT INTO productsDescription (
         product_id,
         product_brief_description,
-        product_description ,
          product_img 
       )
-      VALUES (?, ?, ?, ?)
+      VALUES (?, ?, ?)
     `;
 
-    let [dDetail] = await connection.query(descriptionDetail, [
+    let [dDetail] = await connection.execute(descriptionDetail, [
       productId,
       productBriefDescription,
-      productDescription,
       productImg,
     ]);
     console.table(dDetail);
@@ -140,20 +155,18 @@ product_name
       )
       VALUES (?, ?, ?)
     `;
-    //connection.execute();is better
-    let [pDetail] = await connection.query(priceDetail, [
+    //connection.execute();is better than query();
+    let [pDetail] = await connection.execute(priceDetail, [
       productId,
       startingPrice,
       priceRange,
     ]);
-    console.table(dDetail);
+    console.table(pDetail);
 
-    // await connection.commit(); => //Use commit to save the query /change
-    res
-      .status(201)
-      .json({
-        message: `Data inserted in Products, Product description and price :${productDetail.insertId}`,
-      });
+    await connection.commit(); //=> //Use commit to save the query /change
+    res.status(201).json({
+      message: `Data inserted in Products, Product description and price :${productDetail.insertId}`,
+    });
   } catch (error) {
     if (connection) {
       await connection.rollback(); //=> if something fail the process (insert data will over
@@ -167,13 +180,13 @@ product_name
   }
 });
 
-/**SELECT Data */
+/**SELECT Data => read Data*/
 app.get("/getProducts", async (req, res) => {
   try {
     let allProduct = `SELECT * FROM products`;
     let allPrice = `SELECT * FROM productPrice`;
     let allDescription = `SELECT * FROM productsDescription`;
-    // let pName = `SELECT * FROM products WHERE product_name = "Google phone"`;
+    // let pName = `SELECT * FROM products WHERE product_name = "iPhone SE"`;
     let [data] = await db.query(allProduct);
     let [dataPrice] = await db.query(allPrice);
     let [dataDescription] = await db.query(allDescription);
@@ -181,10 +194,8 @@ app.get("/getProducts", async (req, res) => {
     console.table(data);
     console.table(dataPrice);
     console.table(dataDescription);
-    
-    res
-      .status(200)
-      .json({message: "Data successfully retrieved!"});
+
+    res.status(200).json({ message: "Data successfully retrieved!" });
   } catch (err) {
     console.log("error ...");
     res.status(500).send(err.message);
@@ -197,6 +208,38 @@ app.get("/getProducts", async (req, res) => {
   //   res.status(200).send("Successful");
   //});
 });
+/** SELECT all from three tables ( Inner JOIN )  */
+app.get("/getJoinDetails", async (req, res) => {
+  try {
+    const getAllProductsQuery = `
+      SELECT 
+        p.product_id,
+        p.product_url,
+        p.product_name,
+        d.description_id,
+        d.product_brief_description,
+        d.product_img,
+        pr.price_id,
+        pr.starting_price,
+        pr.price_range
+      FROM products p
+      INNER JOIN productsDescription d ON p.product_id = d.product_id
+      INNER JOIN productPrice pr ON p.product_id = pr.product_id
+    `;
+
+    const [products] = await db.query(getAllProductsQuery);
+    console.table(products);
+
+    res.status(200).json({
+      message: "Data successfully retrieved!",
+      products: products,
+    });
+  } catch (err) {
+    console.error("Error retrieving products:", err);
+    res.status(500).json({ message: err.message });
+  }
+});
+
 
 async function connectionFlow() {
   let dbConnect;
@@ -217,6 +260,8 @@ async function connectionFlow() {
 }
 
 connectionFlow();
+
+
 
 /*
 let myDB = mySql.createConnection({
